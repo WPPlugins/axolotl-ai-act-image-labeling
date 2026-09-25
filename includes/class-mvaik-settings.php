@@ -25,19 +25,32 @@ class MVAIK_Settings {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 		add_action( 'admin_init', array( $this, 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		add_action( 'admin_head', array( $this, 'menu_icon_style' ) );
 		add_action( 'admin_post_mvaik_reset_burned', array( $this, 'handle_reset_burned' ) );
 	}
 
 	public function add_page() {
+		// Menü-Icon: Axolotl-Strichgrafik als SVG-Bilddatei (per URL, NICHT als Data-URI).
+		// So bleibt die Outline erhalten – WordPress' svg-painter.js würde ein
+		// data:svg sonst mit einer Füllung übermalen.
+		$icon = MVAIK_URL . 'assets/menu-icon.svg';
 		$this->hook_suffix = add_menu_page(
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
 			'manage_options',
 			'mvaik-settings',
 			array( $this, 'render_page' ),
-			'dashicons-visibility',
+			$icon,
 			58
 		);
+	}
+
+	/**
+	 * Größe & Ausrichtung des Menü-Icons an die übrigen WP-Menü-Icons angleichen
+	 * (läuft auf allen Admin-Seiten, weil das Menü überall sichtbar ist).
+	 */
+	public function menu_icon_style() {
+		echo '<style>#adminmenu #toplevel_page_mvaik-settings .wp-menu-image img{width:20px;height:20px;padding:7px 8px 0;box-sizing:content-box;}</style>';
 	}
 
 	public function register() {
@@ -87,7 +100,7 @@ class MVAIK_Settings {
 
 			<div class="mvaik-header">
 				<div class="mvaik-brand">
-					<span class="mvaik-logo" aria-hidden="true">AI</span>
+					<img class="mvaik-logo-img" src="<?php echo esc_url( MVAIK_URL . 'assets/axolotl.png' ); ?>" alt="" aria-hidden="true" />
 					<div class="mvaik-brand-text">
 						<h1><?php esc_html_e( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ); ?></h1>
 						<p>

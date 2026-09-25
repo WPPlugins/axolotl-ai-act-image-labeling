@@ -4,7 +4,7 @@ Tags: ai, ai-generated, labeling, transparency, watermark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.6.4
+Stable tag: 1.7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,21 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 
 == Changelog ==
 
+= 1.7.4 =
+* Admin menu icon: switched to a clean line-art axolotl (SVG).
+
+= 1.7.3 =
+* Admin menu icon: solid, filled glyph that fills the icon like the other menu icons.
+
+= 1.7.2 =
+* Admin menu icon: bolder glyph and correct size/alignment to match the other menu icons.
+
+= 1.7.1 =
+* Fix: the admin menu icon is now loaded as an image file so it displays reliably.
+
+= 1.7.0 =
+* New branding: the plugin now has an axolotl mascot. Refreshed the settings header and replaced the admin menu icon.
+
 = 1.6.4 =
 * The output buffer used to label theme-rendered featured images is now closed explicitly on wp_footer instead of relying on the PHP shutdown phase, avoiding any misalignment with other output buffers.
 
@@ -83,6 +98,9 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+New axolotl branding in the settings header and admin menu icon.
 
 = 1.6.4 =
 Robustness: the featured-image output buffer is now closed explicitly instead of at PHP shutdown.
