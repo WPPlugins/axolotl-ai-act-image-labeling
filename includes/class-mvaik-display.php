@@ -46,6 +46,13 @@ class MVAIK_Display {
 
 	public function enqueue() {
 		wp_enqueue_style( 'mvaik-frontend', MVAIK_URL . 'assets/frontend.css', array(), MVAIK_VERSION );
+
+		// Overlay-Modus: Wrapper an Layouts mit absolut positionierten Bildern anpassen
+		// (z. B. Elementor-Raster), damit das Bild den Kasten weiter ausfüllt.
+		$settings = mvaik_get_settings();
+		if ( 'overlay' === $settings['mode'] ) {
+			wp_enqueue_script( 'mvaik-frontend', MVAIK_URL . 'assets/frontend.js', array(), MVAIK_VERSION, true );
+		}
 	}
 
 	/* --------------------------------------------------------------------- */

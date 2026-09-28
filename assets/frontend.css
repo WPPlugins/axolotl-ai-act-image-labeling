@@ -7,9 +7,47 @@
 	max-width: 100%;
 }
 
-.mvaik-overlay img {
+/* :where() hält die Spezifität niedrig (wie bisher .mvaik-overlay img) und nimmt
+   Wrapper im Füll-Modus aus, damit dort die Bildregeln des Themes greifen. */
+.mvaik-overlay:where(:not(.mvaik-overlay--fill):not(.mvaik-overlay--stretch)) img {
 	max-width: 100%;
 	height: auto;
+}
+
+/* Füll-Modus: Das Theme positioniert das Bild absolut in einem Kasten mit festem
+   Seitenverhältnis (z. B. Elementor-Raster). Der Wrapper muss dann den Kasten
+   ausfüllen, sonst wird er zum 0×0 großen Bezugsrahmen und das Bild schrumpft.
+   Die Klasse setzt frontend.js, sobald es ein absolut positioniertes Bild erkennt. */
+.mvaik-overlay.mvaik-overlay--fill {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: block;
+	max-width: none;
+}
+
+/* Elternkasten mit aspect-ratio, Bild im normalen Fluss: Wrapper streckt sich
+   auf die volle Kastengröße, damit height:100% am Bild weiter greift. */
+.mvaik-overlay.mvaik-overlay--stretch {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* Bekannte Elementor-Raster (Posts- und Portfolio-Widget mit Bildverhältnis)
+   direkt per CSS, damit dort schon vor dem Skript nichts springt. Nur mit
+   .elementor-has-item-ratio: ohne Verhältnis liegt das Bild im normalen Fluss.
+   Die Bildregeln von Elementor bleiben unangetastet und greifen weiter. */
+.elementor-has-item-ratio .elementor-post__thumbnail > .mvaik-overlay {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: block;
+	max-width: none;
 }
 
 /* Elementor-Bild-Widgets: volle Breite beibehalten */
