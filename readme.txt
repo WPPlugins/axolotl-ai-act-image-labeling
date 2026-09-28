@@ -4,7 +4,7 @@ Tags: ai, ai-generated, labeling, transparency, watermark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.7.5
+Stable tag: 1.7.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,9 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 3. A labeled image on the front end.
 
 == Changelog ==
+
+= 1.7.6 =
+* New admin menu icon: a bold axolotl head glyph that reads clearly at menu size and matches the other WordPress menu icons.
 
 = 1.7.5 =
 * Fix: In grids that position the image absolutely inside a fixed aspect-ratio box (e.g. Elementor Posts and Portfolio widgets), a labeled image no longer collapses into an empty tile. The overlay wrapper now fills the box, so the image keeps its size and the label sits in the visible image.

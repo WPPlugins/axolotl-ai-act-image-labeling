@@ -30,10 +30,11 @@ class MVAIK_Settings {
 	}
 
 	public function add_page() {
-		// Menü-Icon: Axolotl-Strichgrafik als SVG-Bilddatei (per URL, NICHT als Data-URI).
-		// So bleibt die Outline erhalten – WordPress' svg-painter.js würde ein
-		// data:svg sonst mit einer Füllung übermalen.
-		$icon = MVAIK_URL . 'assets/menu-icon.svg';
+		// Menü-Icon: weiße Axolotl-Kopf-Glyphe als PNG-Datei (per URL, NICHT als Data-URI –
+		// esc_url würde data:image/png herausfiltern). Die Datei liegt in doppelter
+		// Auflösung vor (60 × 34 px) und wird per CSS auf 30 × 17 px angezeigt.
+		// WordPress blendet Bild-Icons im Ruhezustand auf 60 % ab – wie die grauen Dashicons.
+		$icon = MVAIK_URL . 'assets/menu-icon.png';
 		$this->hook_suffix = add_menu_page(
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
@@ -50,7 +51,7 @@ class MVAIK_Settings {
 	 * (läuft auf allen Admin-Seiten, weil das Menü überall sichtbar ist).
 	 */
 	public function menu_icon_style() {
-		echo '<style>#adminmenu #toplevel_page_mvaik-settings .wp-menu-image img{width:20px;height:20px;padding:7px 8px 0;box-sizing:content-box;}</style>';
+		echo '<style>#adminmenu #toplevel_page_mvaik-settings .wp-menu-image img{width:30px;height:17px;padding:8px 0 0;box-sizing:content-box;}</style>';
 	}
 
 	public function register() {
