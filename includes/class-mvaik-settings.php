@@ -32,9 +32,11 @@ class MVAIK_Settings {
 	public function add_page() {
 		// Menü-Icon: weiße Axolotl-Kopf-Glyphe als PNG-Datei (per URL, NICHT als Data-URI –
 		// esc_url würde data:image/png herausfiltern). Die Datei liegt in doppelter
-		// Auflösung vor (60 × 34 px) und wird per CSS auf 30 × 17 px angezeigt.
+		// Auflösung vor (56 × 32 px) und wird per CSS auf 28 × 16 px angezeigt.
 		// WordPress blendet Bild-Icons im Ruhezustand auf 60 % ab – wie die grauen Dashicons.
-		$icon = MVAIK_URL . 'assets/menu-icon.png';
+		// Cache-Buster über das Dateidatum, damit ein neues Icon auch ohne Versionssprung ankommt.
+		$file = MVAIK_DIR . 'assets/menu-icon.png';
+		$icon = add_query_arg( 'v', file_exists( $file ) ? (int) filemtime( $file ) : MVAIK_VERSION, MVAIK_URL . 'assets/menu-icon.png' );
 		$this->hook_suffix = add_menu_page(
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
@@ -51,7 +53,7 @@ class MVAIK_Settings {
 	 * (läuft auf allen Admin-Seiten, weil das Menü überall sichtbar ist).
 	 */
 	public function menu_icon_style() {
-		echo '<style>#adminmenu #toplevel_page_mvaik-settings .wp-menu-image img{width:30px;height:17px;padding:8px 0 0;box-sizing:content-box;}</style>';
+		echo '<style>#adminmenu #toplevel_page_mvaik-settings .wp-menu-image img{display:block;width:28px;height:16px;padding:9px 0 0 5px;box-sizing:content-box;}</style>';
 	}
 
 	public function register() {
@@ -305,7 +307,7 @@ class MVAIK_Settings {
 				<h2><?php esc_html_e( 'What you get with Premium', 'axolotl-ai-act-image-labeling' ); ?></h2>
 				<p><?php esc_html_e( 'Premium is a separate add-on. This free plugin stays fully usable on its own – Premium simply adds more styling, machine-readable metadata and automation.', 'axolotl-ai-act-image-labeling' ); ?></p>
 			</div>
-			<a class="button button-primary button-hero" href="<?php echo esc_url( $this->premium_mailto() ); ?>"><?php esc_html_e( 'Get Premium', 'axolotl-ai-act-image-labeling' ); ?></a>
+			<a class="button button-primary button-hero" href="<?php echo esc_url( $this->premium_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get Premium', 'axolotl-ai-act-image-labeling' ); ?></a>
 		</div>
 
 		<ul class="mvaik-pro-list">
@@ -322,21 +324,9 @@ class MVAIK_Settings {
 		<?php
 	}
 
-	private function premium_mailto() {
-		$to      = 'info@medienvirus.de';
-		$subject = __( 'Inquiry: AI Image Labeling Premium – pricing & process', 'axolotl-ai-act-image-labeling' );
-		$body    = sprintf(
-			/* translators: %s = website URL */
-			__(
-				"Hello medienvirus team,\n\nI'm using the free \"AI Image Labeling\" plugin and would like to upgrade to the Premium version.\n\nCould you let me know what the Premium version costs and how activation works?\n\nMy website: %s\n\nThank you and best regards",
-				'axolotl-ai-act-image-labeling'
-			),
-			home_url()
-		);
-
-		$mailto = 'mailto:' . $to . '?subject=' . rawurlencode( $subject ) . '&body=' . rawurlencode( $body );
-
-		return apply_filters( 'mvaik_premium_url', $mailto );
+	private function premium_url() {
+		// Product page of the optional premium add-on. Plain URL, no tracking parameters.
+		return apply_filters( 'mvaik_premium_url', 'https://medienvirus.de/axolotl-ki-kennzeichnung-pro/' );
 	}
 
 	public function handle_reset_burned() {

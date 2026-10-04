@@ -4,7 +4,7 @@ Tags: ai, ai-generated, labeling, transparency, watermark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.7.6
+Stable tag: 1.7.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ Since 2 August 2026, the transparency obligations of the EU AI Act (Article 50) 
 
 **Premium (optional add-on)**
 
-A separate premium add-on unlocks custom label text, an icon or your own uploaded label image, colors, shape, opacity, free sizing, a diagonal tiled watermark, IPTC/XMP metadata (Digital Source Type), an optional invisible watermark, automatic alt text, a labeling log and bulk labeling. The free plugin is fully usable on its own.
+A separate premium add-on unlocks custom label text, an icon or your own uploaded label image, colors, shape, opacity, free sizing, a diagonal tiled watermark, IPTC/XMP metadata (Digital Source Type), an optional invisible watermark, automatic alt text, a labeling log and bulk labeling. The free plugin is fully usable on its own. Features and pricing of the add-on: [Axolotl KI-Kennzeichnung Pro](https://medienvirus.de/axolotl-ki-kennzeichnung-pro/) (product page in German).
 
 == Installation ==
 
@@ -60,6 +60,11 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 3. A labeled image on the front end.
 
 == Changelog ==
+
+= 1.7.7 =
+* The "Get Premium" button on the Premium tab now opens the add-on's product page (features and pricing) instead of an e-mail draft.
+* Readme: added a link to the product page of the optional premium add-on.
+* Admin menu icon: refined axolotl head glyph and display size; the icon URL now carries a cache-busting parameter so an updated icon shows up right away.
 
 = 1.7.6 =
 * New admin menu icon: a bold axolotl head glyph that reads clearly at menu size and matches the other WordPress menu icons.
@@ -104,6 +109,9 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.7.7 =
+The Premium tab now links to the product page of the optional add-on; refined admin menu icon. No functional changes.
 
 = 1.7.5 =
 Fix: labeled images no longer show as empty tiles in Elementor Posts/Portfolio grids.
