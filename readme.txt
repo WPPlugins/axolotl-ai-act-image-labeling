@@ -4,7 +4,7 @@ Tags: ai, ai-generated, labeling, transparency, watermark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.7.8
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,15 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 
 == Changelog ==
 
+= 1.8.0 =
+* New extension points for add-ons: additional labeling modes can register themselves (filters `mvaik_mode_keys` and `mvaik_mode_shows_overlay`, action `mvaik_mode_choices` on the settings page). The free plugin keeps its two modes, overlay and burn-in.
+* An unknown mode (for example after deactivating an add-on) now falls back to the overlay.
+* Premium tab: the overview lists the new "Overlay + file" option of the add-on.
+
+= 1.7.9 =
+* Fix: switching the display mode to "Burn into image copy" could crash every page that shows a labeled image that had not been burned yet (critical error, PHP memory exhausted). Burning an image asked WordPress for the image URL, which the plugin itself filters in that mode, which started burning the same image again – an endless loop. Burning is now locked per image while it runs.
+* Original files are not touched by this fix; nothing to do after updating.
+
 = 1.7.8 =
 * Fix: the plugin now ships its translations and registers them correctly, so the admin interface appears in German (informal and formal), Spanish and French instead of English. Since WordPress 6.7 the "Domain Path" header is required for this, and it was missing.
 * No functional changes.
@@ -113,6 +122,12 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Extension points for additional labeling modes. No change to existing settings.
+
+= 1.7.9 =
+Important fix for the "Burn into image copy" mode: prevents a critical error (endless loop) on pages with labeled images. Update before switching to that mode.
 
 = 1.7.8 =
 Translation fix: the admin interface now appears in German, Spanish and French. No functional changes.

@@ -50,7 +50,7 @@ class MVAIK_Display {
 		// Overlay-Modus: Wrapper an Layouts mit absolut positionierten Bildern anpassen
 		// (z. B. Elementor-Raster), damit das Bild den Kasten weiter ausfüllt.
 		$settings = mvaik_get_settings();
-		if ( 'overlay' === $settings['mode'] ) {
+		if ( mvaik_shows_overlay( $settings ) ) {
 			wp_enqueue_script( 'mvaik-frontend', MVAIK_URL . 'assets/frontend.js', array(), MVAIK_VERSION, true );
 		}
 	}
@@ -72,6 +72,12 @@ class MVAIK_Display {
 
 		if ( isset( self::$map_cache[ $attachment_id ] ) ) {
 			return self::$map_cache[ $attachment_id ];
+		}
+
+		// Während dieses Bild eingebrannt wird, nichts umbiegen: die
+		// Einbrenn-Routine braucht die echten URLs (siehe MVAIK_Renderer::$burning).
+		if ( MVAIK_Renderer::is_burning( $attachment_id ) ) {
+			return array();
 		}
 
 		$map = get_post_meta( $attachment_id, '_mvaik_burned_map', true );
@@ -224,7 +230,7 @@ class MVAIK_Display {
 
 	public function overlay_wrap( $html, $attachment_id, $size, $icon, $attr ) {
 		$settings = mvaik_get_settings();
-		if ( 'overlay' !== $settings['mode'] || ! mvaik_is_flagged( $attachment_id ) ) {
+		if ( ! mvaik_shows_overlay( $settings ) || ! mvaik_is_flagged( $attachment_id ) ) {
 			return $html;
 		}
 		// Auf kleinen Vorschaubildern (z. B. WooCommerce-Galerie-Thumbnails) ergibt
@@ -322,7 +328,7 @@ class MVAIK_Display {
 			return $block_content;
 		}
 		$settings = mvaik_get_settings();
-		if ( 'overlay' !== $settings['mode'] || ! mvaik_is_flagged( $id ) ) {
+		if ( ! mvaik_shows_overlay( $settings ) || ! mvaik_is_flagged( $id ) ) {
 			return $block_content;
 		}
 		if ( false !== strpos( $block_content, 'mvaik-badge' ) ) {
@@ -369,7 +375,7 @@ class MVAIK_Display {
 			return;
 		}
 		$settings = mvaik_get_settings();
-		if ( 'overlay' !== $settings['mode'] || ! is_singular() ) {
+		if ( ! mvaik_shows_overlay( $settings ) || ! is_singular() ) {
 			return;
 		}
 		// Auf WooCommerce-Produktseiten rendert die Produktgalerie das Beitragsbild

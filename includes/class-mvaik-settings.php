@@ -69,7 +69,7 @@ class MVAIK_Settings {
 		if ( isset( $input['size'] ) && array_key_exists( $input['size'], mvaik_sizes() ) ) {
 			$out['size'] = $input['size'];
 		}
-		if ( isset( $input['mode'] ) && in_array( $input['mode'], array( 'overlay', 'burn' ), true ) ) {
+		if ( isset( $input['mode'] ) && in_array( $input['mode'], mvaik_mode_keys(), true ) ) {
 			$out['mode'] = $input['mode'];
 		}
 
@@ -176,6 +176,14 @@ class MVAIK_Settings {
 											<span class="mvaik-option-desc"><?php esc_html_e( 'The label is written permanently into a copy of the image file. The original is kept.', 'axolotl-ai-act-image-labeling' ); ?></span>
 										</span>
 									</label>
+									<?php
+									/**
+									 * Weitere Kennzeichnungsmodi von Erweiterungen (gleiche Markup-Klassen).
+									 *
+									 * @param array $s Aktive Einstellungen.
+									 */
+									do_action( 'mvaik_mode_choices', $s );
+									?>
 								</div>
 								<p class="mvaik-hint"><?php esc_html_e( 'An overlay is purely visual and can be bypassed. Burning the label in is the more robust option.', 'axolotl-ai-act-image-labeling' ); ?></p>
 							</div>
@@ -293,6 +301,11 @@ class MVAIK_Settings {
 				'icon'  => 'list-view',
 				'title' => __( 'Workflow & audit', 'axolotl-ai-act-image-labeling' ),
 				'desc'  => __( 'Bulk labeling right from the Media Library and a labeling log.', 'axolotl-ai-act-image-labeling' ),
+			),
+			array(
+				'icon'  => 'visibility',
+				'title' => __( 'Overlay + file', 'axolotl-ai-act-image-labeling' ),
+				'desc'  => __( 'Visitors see the overlay. Anyone who opens or saves the image file on its own gets a copy with the label burned in.', 'axolotl-ai-act-image-labeling' ),
 			),
 			array(
 				'icon'  => 'update',

@@ -189,6 +189,14 @@ msgstr "Workflow & Nachweis"
 msgid "Bulk labeling right from the Media Library and a labeling log."
 msgstr "Sammel-Kennzeichnung direkt in der Mediathek und ein Kennzeichnungsprotokoll."
 
+#: includes/class-mvaik-settings.php
+msgid "Overlay + file"
+msgstr "Overlay + Datei"
+
+#: includes/class-mvaik-settings.php
+msgid "Visitors see the overlay. Anyone who opens or saves the image file on its own gets a copy with the label burned in."
+msgstr "Besucher sehen das Overlay. Wer die Bilddatei einzeln öffnet oder speichert, bekommt eine Kopie mit eingebranntem Label."
+
 #: includes/class-mvaik-settings.php:296
 msgid "Overwrite mode"
 msgstr "Überschreib-Modus"

@@ -16,7 +16,7 @@ function mvaik_default_settings() {
 	return array(
 		'position' => 'bottom-right', // top-left | top-right | bottom-left | bottom-right
 		'size'     => 'medium',       // small | medium | large
-		'mode'     => 'overlay',      // overlay | burn
+		'mode'     => 'overlay',      // overlay | burn (Erweiterungen: siehe mvaik_mode_keys())
 	);
 }
 
@@ -34,6 +34,11 @@ function mvaik_get_settings() {
 		$saved = array();
 	}
 	$settings = wp_parse_args( $saved, mvaik_default_settings() );
+
+	// Unbekannter Modus (z. B. Erweiterung deaktiviert) → Overlay.
+	if ( ! in_array( $settings['mode'], mvaik_mode_keys(), true ) ) {
+		$settings['mode'] = 'overlay';
+	}
 
 	/**
 	 * Filtert die aktiven Einstellungen.
@@ -175,4 +180,42 @@ function mvaik_is_flagged( $attachment_id ) {
  */
 function mvaik_is_premium_active() {
 	return (bool) apply_filters( 'mvaik_is_premium_active', false );
+}
+
+/**
+ * Zulässige Kennzeichnungsmodi.
+ *
+ * Erweiterungen (z. B. das Premium-Add-on) können eigene Modi ergänzen und
+ * deren Auswahl über die Aktion 'mvaik_mode_choices' auf der Einstellungsseite
+ * selbst ausgeben.
+ *
+ * @return string[]
+ */
+function mvaik_mode_keys() {
+	$keys = apply_filters( 'mvaik_mode_keys', array( 'overlay', 'burn' ) );
+	return is_array( $keys ) ? array_values( array_unique( array_map( 'strval', $keys ) ) ) : array( 'overlay', 'burn' );
+}
+
+/**
+ * Wird im aktiven Modus das Overlay im Frontend angezeigt?
+ *
+ * @param array|null $settings
+ * @return bool
+ */
+function mvaik_shows_overlay( $settings = null ) {
+	if ( null === $settings ) {
+		$settings = mvaik_get_settings();
+	}
+	$mode = isset( $settings['mode'] ) ? $settings['mode'] : 'overlay';
+	if ( 'overlay' === $mode ) {
+		return true;
+	}
+
+	/**
+	 * Erweiterungsmodi, die ebenfalls das Overlay zeigen.
+	 *
+	 * @param bool   $shows
+	 * @param string $mode
+	 */
+	return (bool) apply_filters( 'mvaik_mode_shows_overlay', false, $mode );
 }

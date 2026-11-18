@@ -34,17 +34,59 @@ class MVAIK_Renderer {
 	}
 
 	/**
+	 * Attachments, die gerade eingebrannt werden.
+	 *
+	 * Das Einbrennen fragt selbst wp_get_attachment_url() ab. Im Modus „burn"
+	 * hängt an genau diesem Filter die Anzeige (MVAIK_Display::swap_url), die
+	 * für ein noch nicht eingebranntes Bild wieder burn_attachment() aufruft.
+	 * Ohne diese Sperre läuft das endlos, bis PHP der Speicher ausgeht – ein
+	 * kritischer Fehler auf jeder Seite mit Bild (1.7.8 und älter).
+	 *
+	 * @var array<int,bool>
+	 */
+	private static $burning = array();
+
+	/**
+	 * Wird dieses Attachment gerade eingebrannt?
+	 *
+	 * @param int $attachment_id
+	 * @return bool
+	 */
+	public static function is_burning( $attachment_id ) {
+		return isset( self::$burning[ (int) $attachment_id ] );
+	}
+
+	/**
 	 * Erzeugt gekennzeichnete Varianten für Vollbild + alle Zwischengrößen.
 	 *
 	 * @param int $attachment_id
 	 * @return bool
 	 */
 	public static function burn_attachment( $attachment_id ) {
+		$attachment_id = (int) $attachment_id;
+		if ( $attachment_id <= 0 || self::is_burning( $attachment_id ) ) {
+			return false;
+		}
+
+		self::$burning[ $attachment_id ] = true;
+		try {
+			return self::burn_attachment_locked( $attachment_id );
+		} finally {
+			unset( self::$burning[ $attachment_id ] );
+		}
+	}
+
+	/**
+	 * Eigentliches Einbrennen; nur über burn_attachment() aufrufen.
+	 *
+	 * @param int $attachment_id
+	 * @return bool
+	 */
+	private static function burn_attachment_locked( $attachment_id ) {
 		if ( ! self::gd_available() ) {
 			return false;
 		}
 
-		$attachment_id = (int) $attachment_id;
 		$full_path     = get_attached_file( $attachment_id );
 		if ( ! $full_path || ! file_exists( $full_path ) ) {
 			return false;

@@ -189,6 +189,14 @@ msgstr "Flujo de trabajo y registro"
 msgid "Bulk labeling right from the Media Library and a labeling log."
 msgstr "Etiquetado masivo directamente desde la biblioteca de medios y un registro de etiquetado."
 
+#: includes/class-mvaik-settings.php
+msgid "Overlay + file"
+msgstr "Superposición + archivo"
+
+#: includes/class-mvaik-settings.php
+msgid "Visitors see the overlay. Anyone who opens or saves the image file on its own gets a copy with the label burned in."
+msgstr "Los visitantes ven la superposición. Quien abre o guarda el archivo de imagen por separado recibe una copia con la etiqueta incrustada."
+
 #: includes/class-mvaik-settings.php:296
 msgid "Overwrite mode"
 msgstr "Modo de sobrescritura"
