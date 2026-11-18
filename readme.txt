@@ -4,7 +4,7 @@ Tags: ai, ai-generated, labeling, transparency, watermark
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.7.7
+Stable tag: 1.7.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,10 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 
 == Changelog ==
 
+= 1.7.8 =
+* Fix: the plugin now ships its translations and registers them correctly, so the admin interface appears in German (informal and formal), Spanish and French instead of English. Since WordPress 6.7 the "Domain Path" header is required for this, and it was missing.
+* No functional changes.
+
 = 1.7.7 =
 * The "Get Premium" button on the Premium tab now opens the add-on's product page (features and pricing) instead of an e-mail draft.
 * Readme: added a link to the product page of the optional premium add-on.
@@ -109,6 +113,9 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.7.8 =
+Translation fix: the admin interface now appears in German, Spanish and French. No functional changes.
 
 = 1.7.7 =
 The Premium tab now links to the product page of the optional add-on; refined admin menu icon. No functional changes.

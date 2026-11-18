@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Axolotl AI Act Image Labeling
  * Description:        Label AI-generated images for EU AI Act (Art. 50) transparency – as an on-screen overlay or burned into a copy of the file. Images are flagged with a checkbox in the Media Library (opt-in).
- * Version:           1.7.7
+ * Version:           1.7.8
  * Requires at least: 5.8
  * Requires PHP:      7.2
  * Author:            medienvirus
@@ -10,6 +10,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       axolotl-ai-act-image-labeling
+ * Domain Path:       /languages
  *
  * Note: This plugin is a technical tool and does not constitute legal advice.
  */
@@ -18,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Direktaufruf verhindern.
 }
 
-define( 'MVAIK_VERSION', '1.7.7' );
+define( 'MVAIK_VERSION', '1.7.8' );
 define( 'MVAIK_FILE', __FILE__ );
 define( 'MVAIK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MVAIK_URL', plugin_dir_url( __FILE__ ) );
@@ -31,6 +32,23 @@ require_once MVAIK_DIR . 'includes/class-mvaik-media.php';
 require_once MVAIK_DIR . 'includes/class-mvaik-display.php';
 require_once MVAIK_DIR . 'includes/class-mvaik-elementor.php';
 require_once MVAIK_DIR . 'includes/class-mvaik-settings.php';
+
+/**
+ * Übersetzungen anmelden.
+ *
+ * Seit WordPress 6.7 lädt load_plugin_textdomain() die Datei nicht mehr selbst,
+ * sondern meldet nur den Pfad an; geladen wird beim ersten übersetzten Text.
+ * Deshalb muss das früh geschehen – und der Kopf dieser Datei braucht
+ * „Domain Path", sonst sucht WordPress im Wurzelordner des Plugins.
+ */
+function mvaik_load_textdomain() {
+	load_plugin_textdomain(
+		'axolotl-ai-act-image-labeling',
+		false,
+		dirname( plugin_basename( MVAIK_FILE ) ) . '/languages'
+	);
+}
+add_action( 'init', 'mvaik_load_textdomain', 1 );
 
 /**
  * Bootstrap.

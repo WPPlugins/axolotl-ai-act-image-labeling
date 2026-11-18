@@ -1,0 +1,291 @@
+# Copyright (C) 2026 medienvirus
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Axolotl AI Act Image Labeling 1.7.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/axolotl-ai-act-image-labeling\n"
+"POT-Creation-Date: 2026-09-25 12:00+0000\n"
+"PO-Revision-Date: 2026-09-25 12:00+0000\n"
+"Last-Translator: medienvirus <info@medienvirus.de>\n"
+"Language-Team: French (France)\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Domain: axolotl-ai-act-image-labeling\n"
+
+#: axolotl-ai-act-image-labeling.php:61
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-mvaik-media.php:47
+msgid "Label this image as \"AI-generated\""
+msgstr "Marquer cette image comme « générée par IA »"
+
+#: includes/class-mvaik-media.php:52
+msgid "Mode: burned into a copy of the image."
+msgstr "Mode : incrusté dans une copie de l’image."
+
+#: includes/class-mvaik-media.php:53
+msgid "Mode: overlay shown on display."
+msgstr "Mode : superposition à l’affichage."
+
+#: includes/class-mvaik-media.php:56
+msgid "AI labeling"
+msgstr "Marquage IA"
+
+#: includes/class-mvaik-media.php:89 includes/class-mvaik-media.php:98
+msgid "AI"
+msgstr "IA"
+
+#: includes/class-mvaik-media.php:98
+msgid "Labeled as AI-generated"
+msgstr "Marquée comme générée par IA"
+
+#: includes/class-mvaik-settings.php:38 includes/class-mvaik-settings.php:39 includes/class-mvaik-settings.php:105
+msgid "AI Image Labeling"
+msgstr "Axolotl Marquage IA"
+
+#. translators: %s: plugin version number
+#: includes/class-mvaik-settings.php:109
+#, php-format
+msgid "by medienvirus · Version %s"
+msgstr "par medienvirus · Version %s"
+
+#: includes/class-mvaik-settings.php:124
+msgid "Labeled copies are being regenerated."
+msgstr "Les copies marquées sont en cours de régénération."
+
+#: includes/class-mvaik-settings.php:128
+msgid "Note:"
+msgstr "Remarque :"
+
+#: includes/class-mvaik-settings.php:130
+msgid "Since 2 August 2026, the transparency obligations of the EU AI Act (Art. 50) require the labeling of AI-generated or AI-manipulated content. This plugin is a technical tool and does not constitute legal advice – whether and how you must label in a specific case is for you to determine, if necessary with qualified counsel."
+msgstr "Depuis le 2 août 2026, les obligations de transparence de l’AI Act de l’UE (art. 50) imposent le marquage des contenus générés ou manipulés par IA. Cette extension est un outil technique et ne constitue pas un conseil juridique – c’est à vous de déterminer si et comment vous devez marquer un contenu, le cas échéant avec l’aide d’un conseil qualifié."
+
+#: includes/class-mvaik-settings.php:138
+msgid "The PHP image library GD is not available. Burning the label into the image will not work; the overlay mode remains available."
+msgstr "La bibliothèque d’images PHP GD n’est pas disponible. L’incrustation du marquage dans l’image ne fonctionnera pas ; le mode superposition reste disponible."
+
+#: includes/class-mvaik-settings.php:142
+msgid "Basic settings"
+msgstr "Réglages de base"
+
+#: includes/class-mvaik-settings.php:145 includes/class-mvaik-settings.php:147
+msgid "Premium features"
+msgstr "Fonctionnalités Premium"
+
+#: includes/class-mvaik-settings.php:160
+msgid "Labeling method"
+msgstr "Méthode de marquage"
+
+#: includes/class-mvaik-settings.php:165
+msgid "Show as overlay"
+msgstr "Afficher en superposition"
+
+#: includes/class-mvaik-settings.php:166
+msgid "The file stays unchanged. The label is only placed over the image on display."
+msgstr "Le fichier reste inchangé. Le marquage est seulement placé sur l’image lors de l’affichage."
+
+#: includes/class-mvaik-settings.php:172
+msgid "Burn into the image"
+msgstr "Incruster dans l’image"
+
+#: includes/class-mvaik-settings.php:173
+msgid "The label is written permanently into a copy of the image file. The original is kept."
+msgstr "Le marquage est écrit de façon permanente dans une copie du fichier image. L’original est conservé."
+
+#: includes/class-mvaik-settings.php:177
+msgid "An overlay is purely visual and can be bypassed. Burning the label in is the more robust option."
+msgstr "Une superposition est purement visuelle et peut être contournée. L’incrustation est l’option la plus robuste."
+
+#: includes/class-mvaik-settings.php:181
+msgid "Position"
+msgstr "Position"
+
+#: includes/class-mvaik-settings.php:191
+msgid "Size"
+msgstr "Taille"
+
+#: includes/class-mvaik-settings.php:217
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: includes/class-mvaik-settings.php:222
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#: includes/class-mvaik-settings.php:223
+msgid "After changes to appearance or position, embedded copies are regenerated automatically on the next load. You can force it manually here."
+msgstr "Après une modification de l’apparence ou de la position, les copies incrustées sont régénérées automatiquement au prochain chargement. Vous pouvez forcer l’opération manuellement ici."
+
+#: includes/class-mvaik-settings.php:227
+msgid "Regenerate labeled copies"
+msgstr "Régénérer les copies marquées"
+
+#: includes/class-mvaik-settings.php:235
+msgid "Live preview"
+msgstr "Aperçu en direct"
+
+#: includes/class-mvaik-settings.php:241
+msgid "Updates instantly on every change."
+msgstr "Se met à jour instantanément à chaque modification."
+
+#: includes/class-mvaik-settings.php:246
+msgid "Premium is active – all features unlocked."
+msgstr "Premium est actif – toutes les fonctionnalités sont débloquées."
+
+#: includes/class-mvaik-settings.php:250 includes/class-mvaik-settings.php:303
+msgid "PREMIUM"
+msgstr "PREMIUM"
+
+#: includes/class-mvaik-settings.php:251
+msgid "More styling, compliant metadata and automation."
+msgstr "Plus de personnalisation, des métadonnées conformes et de l’automatisation."
+
+#: includes/class-mvaik-settings.php:252
+msgid "View premium features"
+msgstr "Voir les fonctionnalités Premium"
+
+#: includes/class-mvaik-settings.php:271
+msgid "Custom text & icon"
+msgstr "Texte et icône personnalisés"
+
+#: includes/class-mvaik-settings.php:272
+msgid "Your own label text, an icon in front of it – or a completely custom label image."
+msgstr "Votre propre texte de marquage, précédé d’une icône – ou une image de marquage entièrement personnalisée."
+
+#: includes/class-mvaik-settings.php:276
+msgid "Colors, shape & size"
+msgstr "Couleurs, forme et taille"
+
+#: includes/class-mvaik-settings.php:277
+msgid "Free choice of colors, rounded or pill shape, opacity and exact sizing."
+msgstr "Libre choix des couleurs, forme arrondie ou en pilule, opacité et taille précise."
+
+#: includes/class-mvaik-settings.php:281
+msgid "Watermark"
+msgstr "Filigrane"
+
+#: includes/class-mvaik-settings.php:282
+msgid "A diagonal tiled watermark across the whole image, plus an optional invisible signal."
+msgstr "Un filigrane en mosaïque diagonale sur toute l’image, avec en option un signal invisible."
+
+#: includes/class-mvaik-settings.php:286
+msgid "Metadata & compliance"
+msgstr "Métadonnées et conformité"
+
+#: includes/class-mvaik-settings.php:287
+msgid "Machine-readable IPTC/XMP \"Digital Source Type\" and automatic alt text."
+msgstr "« Digital Source Type » IPTC/XMP lisible par machine et texte alternatif automatique."
+
+#: includes/class-mvaik-settings.php:291
+msgid "Workflow & audit"
+msgstr "Flux de travail et traçabilité"
+
+#: includes/class-mvaik-settings.php:292
+msgid "Bulk labeling right from the Media Library and a labeling log."
+msgstr "Marquage groupé directement depuis la médiathèque et journal de marquage."
+
+#: includes/class-mvaik-settings.php:296
+msgid "Overwrite mode"
+msgstr "Mode écrasement"
+
+#: includes/class-mvaik-settings.php:297
+msgid "Optionally burn the label into the original file instead of a copy."
+msgstr "Incruster en option le marquage dans le fichier original plutôt que dans une copie."
+
+#: includes/class-mvaik-settings.php:304
+msgid "What you get with Premium"
+msgstr "Ce que vous obtenez avec Premium"
+
+#: includes/class-mvaik-settings.php:305
+msgid "Premium is a separate add-on. This free plugin stays fully usable on its own – Premium simply adds more styling, machine-readable metadata and automation."
+msgstr "Premium est un module complémentaire distinct. Cette extension gratuite reste entièrement utilisable seule – Premium ajoute simplement plus de personnalisation, des métadonnées lisibles par machine et de l’automatisation."
+
+#: includes/class-mvaik-settings.php:307
+msgid "Get Premium"
+msgstr "Obtenir Premium"
+
+#: includes/class-mvaik-settings.php:326
+msgid "Inquiry: AI Image Labeling Premium – pricing & process"
+msgstr "Demande : Marquage IA Premium – tarifs et fonctionnement"
+
+#. translators: %s = website URL
+#: includes/class-mvaik-settings.php:329
+#, php-format
+msgid ""
+"Hello medienvirus team,\n"
+"\n"
+"I'm using the free \"AI Image Labeling\" plugin and would like to upgrade to the Premium version.\n"
+"\n"
+"Could you let me know what the Premium version costs and how activation works?\n"
+"\n"
+"My website: %s\n"
+"\n"
+"Thank you and best regards"
+msgstr ""
+"Bonjour l’équipe medienvirus,\n"
+"\n"
+"j’utilise l’extension gratuite « AI Image Labeling » et je souhaiterais passer à la version Premium.\n"
+"\n"
+"Pourriez-vous m’indiquer le prix de la version Premium et comment se déroule l’activation ?\n"
+"\n"
+"Mon site : %s\n"
+"\n"
+"Merci et cordialement"
+
+#: includes/class-mvaik-settings.php:343
+msgid "Permission denied."
+msgstr "Permission refusée."
+
+#: includes/helpers.php:63
+msgid "AI-generated"
+msgstr "Généré par IA"
+
+#: includes/helpers.php:108
+msgid "Top left"
+msgstr "En haut à gauche"
+
+#: includes/helpers.php:109
+msgid "Top right"
+msgstr "En haut à droite"
+
+#: includes/helpers.php:110
+msgid "Bottom left"
+msgstr "En bas à gauche"
+
+#: includes/helpers.php:111
+msgid "Bottom right"
+msgstr "En bas à droite"
+
+#: includes/helpers.php:122
+msgid "Small"
+msgstr "Petite"
+
+#: includes/helpers.php:123
+msgid "Medium"
+msgstr "Moyenne"
+
+#: includes/helpers.php:124
+msgid "Large"
+msgstr "Grande"
+
+#: axolotl-ai-act-image-labeling.php
+msgid "Axolotl AI Act Image Labeling"
+msgstr "Axolotl Marquage IA"
+
+#: axolotl-ai-act-image-labeling.php
+msgid "Label AI-generated images for EU AI Act (Art. 50) transparency – as an on-screen overlay or burned into a copy of the file. Images are flagged with a checkbox in the Media Library (opt-in)."
+msgstr "Marquez les images générées par IA pour la transparence exigée par l’AI Act de l’UE (art. 50) – en superposition à l’affichage ou incrustées dans une copie du fichier. Les images sont signalées via une case à cocher dans la médiathèque (opt-in)."
+
+#: axolotl-ai-act-image-labeling.php
+msgid "medienvirus"
+msgstr "medienvirus"
+
+#: axolotl-ai-act-image-labeling.php
+msgid "https://medienvirus.de/"
+msgstr "https://medienvirus.de/"
+
