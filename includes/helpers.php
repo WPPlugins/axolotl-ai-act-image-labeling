@@ -219,3 +219,16 @@ function mvaik_shows_overlay( $settings = null ) {
 	 */
 	return (bool) apply_filters( 'mvaik_mode_shows_overlay', false, $mode );
 }
+
+/**
+ * GD-Bild freigeben. Ab PHP 8.0 sind GD-Bilder Objekte, die PHP selbst aufräumt;
+ * imagedestroy() ist seit PHP 8.5 als veraltet markiert und würde nur einen
+ * Hinweis ins debug.log schreiben. Unter PHP 7 gibt es weiter den Speicher frei.
+ *
+ * @param mixed $image GD-Bild.
+ */
+function mvaik_free_image( $image ) {
+	if ( PHP_VERSION_ID < 80000 && is_resource( $image ) ) {
+		imagedestroy( $image );
+	}
+}

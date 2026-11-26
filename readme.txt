@@ -2,9 +2,9 @@
 Contributors: medienvirus
 Tags: ai, ai-generated, labeling, transparency, watermark
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,10 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 3. A labeled image on the front end.
 
 == Changelog ==
+
+= 1.8.1 =
+* Tested with WordPress 7.2 and PHP 8.5.
+* No more deprecation notices in debug.log under PHP 8.5: GD images are only freed with imagedestroy() on PHP 7, newer PHP versions clean them up automatically.
 
 = 1.8.0 =
 * New extension points for add-ons: additional labeling modes can register themselves (filters `mvaik_mode_keys` and `mvaik_mode_shows_overlay`, action `mvaik_mode_choices` on the settings page). The free plugin keeps its two modes, overlay and burn-in.
@@ -122,6 +126,9 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.8.1 =
+Compatibility with WordPress 7.2 and PHP 8.5. No change to settings.
 
 = 1.8.0 =
 Extension points for additional labeling modes. No change to existing settings.

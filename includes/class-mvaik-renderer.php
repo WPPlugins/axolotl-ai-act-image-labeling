@@ -246,7 +246,7 @@ class MVAIK_Renderer {
 		if ( false === $handled ) {
 			$badge = self::create_badge( $style, (int) $box_height );
 			if ( ! $badge ) {
-				imagedestroy( $img );
+				mvaik_free_image( $img );
 				return false;
 			}
 			$bw = imagesx( $badge );
@@ -254,7 +254,7 @@ class MVAIK_Renderer {
 			$m  = max( 2, (int) round( $box_height * 0.4 ) );
 			list( $x, $y ) = self::position_xy( $W, $H, $bw, $bh, $position, $m );
 			imagecopy( $img, $badge, $x, $y, 0, 0, $bw, $bh );
-			imagedestroy( $badge );
+			mvaik_free_image( $badge );
 		}
 
 		/**
@@ -281,7 +281,7 @@ class MVAIK_Renderer {
 				$ok = function_exists( 'imagewebp' ) ? imagewebp( $img, $dest, 90 ) : false;
 				break;
 		}
-		imagedestroy( $img );
+		mvaik_free_image( $img );
 
 		if ( $ok ) {
 			/**
@@ -369,7 +369,7 @@ class MVAIK_Renderer {
 		imagesavealpha( $scaled, true );
 		imagefilledrectangle( $scaled, 0, 0, $ft_w, $text_h, imagecolorallocatealpha( $scaled, 0, 0, 0, 127 ) );
 		imagecopyresampled( $scaled, $base, 0, 0, 0, 0, $ft_w, $text_h, $base_w, $ch );
-		imagedestroy( $base );
+		mvaik_free_image( $base );
 
 		// Badge zusammenbauen.
 		$bw = $ft_w + 2 * $pad_x;
@@ -387,7 +387,7 @@ class MVAIK_Renderer {
 		imagefilledrectangle( $badge, 0, 0, $bw - 1, $bh - 1, $bg );
 
 		imagecopy( $badge, $scaled, $pad_x, $pad_y, 0, 0, $ft_w, $text_h );
-		imagedestroy( $scaled );
+		mvaik_free_image( $scaled );
 
 		return $badge;
 	}

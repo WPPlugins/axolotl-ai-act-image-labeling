@@ -3,7 +3,7 @@
  * Plugin Name:       Axolotl AI Act Image Labeling
  * Description:        Label AI-generated images for EU AI Act (Art. 50) transparency – as an on-screen overlay or burned into a copy of the file. Images are flagged with a checkbox in the Media Library (opt-in).
  * Plugin URI:        https://medienvirus.de/axolotl-ki-kennzeichnung-pro/
- * Version:           1.8.0
+ * Version:           1.8.1
  * Requires at least: 5.8
  * Requires PHP:      7.2
  * Author:            medienvirus
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Direktaufruf verhindern.
 }
 
-define( 'MVAIK_VERSION', '1.8.0' );
+define( 'MVAIK_VERSION', '1.8.1' );
 define( 'MVAIK_FILE', __FILE__ );
 define( 'MVAIK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MVAIK_URL', plugin_dir_url( __FILE__ ) );
