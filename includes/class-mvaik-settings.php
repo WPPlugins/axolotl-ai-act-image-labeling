@@ -25,18 +25,11 @@ class MVAIK_Settings {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
 		add_action( 'admin_init', array( $this, 'register' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
-		add_action( 'admin_head', array( $this, 'menu_icon_style' ) );
 		add_action( 'admin_post_mvaik_reset_burned', array( $this, 'handle_reset_burned' ) );
 	}
 
 	public function add_page() {
-		// Menü-Icon: weiße Axolotl-Kopf-Glyphe als PNG-Datei (per URL, NICHT als Data-URI –
-		// esc_url würde data:image/png herausfiltern). Die Datei liegt in doppelter
-		// Auflösung vor (56 × 32 px) und wird per CSS auf 28 × 16 px angezeigt.
-		// WordPress blendet Bild-Icons im Ruhezustand auf 60 % ab – wie die grauen Dashicons.
-		// Cache-Buster über das Dateidatum, damit ein neues Icon auch ohne Versionssprung ankommt.
-		$file = MVAIK_DIR . 'assets/menu-icon.png';
-		$icon = add_query_arg( 'v', file_exists( $file ) ? (int) filemtime( $file ) : MVAIK_VERSION, MVAIK_URL . 'assets/menu-icon.png' );
+		$icon = MVAIK_Suite_Menu::icon();
 		$this->hook_suffix = add_menu_page(
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
 			__( 'AI Image Labeling', 'axolotl-ai-act-image-labeling' ),
@@ -46,14 +39,6 @@ class MVAIK_Settings {
 			$icon,
 			58
 		);
-	}
-
-	/**
-	 * Größe & Ausrichtung des Menü-Icons an die übrigen WP-Menü-Icons angleichen
-	 * (läuft auf allen Admin-Seiten, weil das Menü überall sichtbar ist).
-	 */
-	public function menu_icon_style() {
-		echo '<style>#adminmenu #toplevel_page_mvaik-settings .wp-menu-image img{display:block;width:28px;height:16px;padding:9px 0 0 5px;box-sizing:content-box;}</style>';
 	}
 
 	public function register() {

@@ -4,7 +4,7 @@ Tags: ai, ai-generated, labeling, transparency, watermark
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 1.8.1
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,7 +36,7 @@ A separate premium add-on unlocks custom label text, an icon or your own uploade
 
 1. Upload the plugin to `/wp-content/plugins/` or install it from the Plugins screen.
 2. Activate the plugin.
-3. Open the plugin's menu entry and choose mode, position and size.
+3. Open **Axolotl → AI Image Labeling** in the admin menu and choose mode, position and size.
 4. In the Media Library, tick the checkbox on the images you want to label.
 
 == Frequently Asked Questions ==
@@ -60,6 +60,9 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 3. A labeled image on the front end.
 
 == Changelog ==
+
+= 1.8.2 =
+* All Axolotl plugins now share one menu entry "Axolotl" right below the dashboard, with a new icon. Addresses and settings stay the same.
 
 = 1.8.1 =
 * Tested with WordPress 7.2 and PHP 8.5.
@@ -126,6 +129,9 @@ JPEG, PNG, GIF and WebP, using the PHP GD library.
 * Initial public release.
 
 == Upgrade Notice ==
+
+= 1.8.2 =
+The settings moved to the menu entry "Axolotl" right below the dashboard. Nothing else changes.
 
 = 1.8.1 =
 Compatibility with WordPress 7.2 and PHP 8.5. No change to settings.
